@@ -15,8 +15,10 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from scripts.experiment_config import FEATURE_GROUPS, FIXED, SPLITS, SPLIT_FILES
-from scripts.modeling import TARGET, load_clean_split
+from scripts.modeling import TARGET
 from scripts.prepare_data import PROJECT_ROOT
+from scripts.report_figure_contract import (verify_official_csvs, verify_holdout_manifest,
+                                            verify_holdout_predictions)
 
 # Verified validation results from reports/BLUEPRINT_VALIDATION_RESULTS.md
 RQ1_VAL = pd.DataFrame([
@@ -213,11 +215,12 @@ def make_figures(preds, strat, train_df, val_df, coef_df, out_dir):
 
     # --- Fig 6: Target Scoring Distribution Across Splits ---
     fig, ax = plt.subplots(figsize=(7.5, 4.4))
-    bins = np.arange(0, 62, 2)
-
     train_pts = train_df[TARGET].to_numpy()
     val_pts = val_df[TARGET].to_numpy()
     test_pts = preds["target_points"].to_numpy()
+    # Include every observed score, including rare 60+ point appearances.
+    last_edge = 2 * (int(max(train_pts.max(), val_pts.max(), test_pts.max())) // 2 + 1)
+    bins = np.arange(0, last_edge + 1, 2)
 
     ax.hist(
         train_pts, bins=bins, density=True, histtype="step",
@@ -239,7 +242,7 @@ def make_figures(preds, strat, train_df, val_df, coef_df, out_dir):
         label=f"Holdout 2026–27 (mean={test_pts.mean():.2f}, n={len(test_pts):,})",
     )
 
-    ax.set_xlim(0, 60)
+    ax.set_xlim(0, last_edge)
     ax.set_xlabel("Actual Points Scored")
     ax.set_ylabel("Probability Density")
     ax.set_title("Target Scoring Distribution Across Chronological Splits\n(Train vs. Validation vs. 2026–27 Holdout)")
@@ -266,9 +269,10 @@ def main():
     )
     args = parser.parse_args()
 
-    train_df = load_clean_split(args.train_csv, SPLITS["train"])
-    val_df = load_clean_split(args.validation_csv, SPLITS["validation"])
-    preds = pd.read_csv(args.rq3_dir / "predictions.csv")
+    train_df, val_df = verify_official_csvs(args.train_csv, args.validation_csv)
+    verify_holdout_manifest(json.loads((args.rq3_dir / "evaluation.json").read_text()))
+    preds = pd.read_csv(args.rq3_dir / "predictions.csv", dtype={"game_id": "string"})
+    verify_holdout_predictions(preds)
     strat = pd.read_csv(args.rq3_dir / "stratified_metrics.csv")
 
     # 1. Paired Bootstrap Significance Test

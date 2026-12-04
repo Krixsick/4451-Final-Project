@@ -1,0 +1,39 @@
+{
+  "mode": "archive_only_figure5_provisional",
+  "source_commit": "6a313852a6d1bb9d89b8cd3254840819b77ee807",
+  "protocol_sha256": "0f8cb68fa7ccb3327bac1917aa411df254ce6383bd3f3a49e24e627060b6dbed",
+  "expected_training_sha256": "8dd8238d58def16ef522e55c0b648f4bbc1619830e0dda7c10329639499b6cdb",
+  "expected_validation_sha256": "667d89f375d6d7c23f8f3deb0acbaa2c6711aec51273199e38c132eed54e99b5",
+  "official_training_hash_verified": false,
+  "raw_log_audit_rerun": true,
+  "cohort_counts": {
+    "Train": 83461,
+    "Validation": 21204,
+    "Holdout": 1496
+  },
+  "locked_rq3_evaluation": null,
+  "validation_metrics_source": "reports/BLUEPRINT_VALIDATION_RESULTS.md (archived, no new search)",
+  "figure5_source": "Phase 4 coefficient CSV; associated training summary has 83,462 rows; not verified as locked fit",
+  "figure6_source": "independent NBA LeagueGameLog eligibility audit; does not verify all feature CSV bytes",
+  "versions": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "file_sha256": {
+    "fig1_rq1.pdf": "75c7b1e01bb66760b8a5351ff7c25e4d3e6aa640592c14ce529d29d72ba90a3f",
+    "fig2_rq2.pdf": "1781638c951b88ea0585425fa38f9f89ccf1ad1d7e36687b17f0c5df8998f899",
+    "fig3_rq3_pred_vs_actual.png": "fb54ce4781b92ab15f1e931d42a8827fc09d20414ee1c03702971f284ea4e28d",
+    "fig4_rq3_errors_and_strata.png": "7123cdf067bfc8955beed92cd493424494f0bf1c680625f73cd355c56d2cc556",
+    "fig5_coefficients_provisional.pdf": "973ac76a1b2e55ebbbd63d3f50a8de07f4e33c7bf3cfaeb9fc8bf01b73edc542",
+    "fig6_scoring_distribution.pdf": "fd09d1f6cd10ad5f5e073e59e8ced1d1cfc9a93f95b1e054ea161d536345cd9d"
+  },
+  "report_asset_identity": {
+    "fig1_rq1.pdf": "byte-identical to the December 2 report package",
+    "fig2_rq2.pdf": "byte-identical to the December 2 report package",
+    "fig3_rq3_pred_vs_actual.png": "byte-identical to original Phase 4 and December 2 report",
+    "fig4_rq3_errors_and_strata.png": "byte-identical to original Phase 4 and December 2 report",
+    "fig5_coefficients_provisional.pdf": "same archived coefficients, explicitly marked provisional; replaces unqualified locked-model label in draft",
+    "fig6_scoring_distribution.pdf": "byte-identical to the December 2 report package; archived raw audit independently rerun"
+  }
+}
