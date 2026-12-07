@@ -139,3 +139,10 @@ separate distribution, not the shared repository entrypoint.
 The IEEE report and serving application remain unfinished milestones.
 Document appearance conditioning, warm-up exclusions, complete-case coverage,
 retrospective sources and validation-selection optimism in the report.
+
+## IEEE report figure handoff
+
+See [the IEEE figure provenance and rebuild instructions](reports/figures/ieee/README.md).
+The report assets are separated from the original Phase 4 figures. The archive
+mode reproduces the published chart evidence; locked Figure 5 requires the
+checksum-matched official training and validation data and RQ3 reproduction.
